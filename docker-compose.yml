@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  web:
+    image: php:8.2-apache
+    container_name: php_web
+    volumes:
+      - ./public:/var/www/html
+      - ./src:/var/www/html/src
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    command: ["apache2-foreground"]
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: mvp_db
+    ports:
+      - "3308:3308"
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

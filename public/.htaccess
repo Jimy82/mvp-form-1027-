@@ -1,0 +1,13 @@
+# Activar mod_rewrite
+RewriteEngine On
+
+# Base del sitio
+#RewriteRule /PracticaWEB/mvp-form(1027)/public/index.php /home
+
+# Ignorar archivos o carpetas existentes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirigir todas las solicitudes a index.php sin mostrar index.php en la URL
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+
